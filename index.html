@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>To Do List</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="todo-container">
+      <div class="stats-container">
+        <div class="details">
+          <h1>📝 TODO App</h1>
+          <p>Keep it up!</p>
+          <div id="progressbar">
+            <div id="progress"></div>
+          </div>
+        </div>
+        <div class="stats-num">
+          <p id="numbers">0 / 0</p>
+        </div>
+      </div>
+
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="completed">Completed</button>
+        <button class="filter-btn" data-filter="pending">Pending</button>
+        <button id="export-btn" class="filter-btn export-btn" title="Export to CSV">
+          <i class="ri-download-line"></i>
+        </button>
+      </div>
+
+      <form id="input-box">
+        <input type="text" id="task-input" placeholder="Write your new todo..." />
+        <div class="custom-dropdown" id="priority-dropdown">
+          <div class="selected-option"><span class="priority-dot priority-low"></span> Low</div>
+          <ul class="options">
+            <li data-value="low"><span class="priority-dot priority-low"></span> Low</li>
+            <li data-value="medium"><span class="priority-dot priority-medium"></span> Medium</li>
+            <li data-value="high"><span class="priority-dot priority-high"></span> High</li>
+          </ul>
+        </div>
+        <input type="hidden" id="priority-input" value="low" />
+        <button id="newTask" type="submit">
+          <i class="ri-add-line"></i>
+        </button>
+      </form>
+
+      <ul id="task-list"></ul>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

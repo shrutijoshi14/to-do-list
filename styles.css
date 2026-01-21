@@ -1,0 +1,508 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+:root {
+  --bg-gradient: linear-gradient(135deg, #000428 0%, #004e92 100%);
+  --glass-bg: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --text: #fff;
+  --text-muted: #ccc;
+  --accent: #a68eff;
+  --accent-glow: rgba(166, 142, 255, 0.5);
+  --success: #24feee;
+  --danger: #ff5b5b;
+}
+
+body {
+  background: var(--bg-gradient);
+  min-height: 100vh;
+  color: var(--text);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 80px;
+}
+
+.todo-container {
+  width: 90%;
+  max-width: 500px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stats-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 30px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 20px;
+  border-radius: 15px;
+  border: 1px solid var(--glass-border);
+}
+
+.details {
+  flex: 1;
+}
+
+.details h1 {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.details p {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 15px;
+}
+
+#progressbar {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+#progress {
+  height: 100%;
+  width: 0%;
+  background: var(--success);
+  border-radius: 3px;
+  transition: width 0.4s ease;
+  box-shadow: 0 0 10px var(--success);
+}
+
+.stats-num {
+  width: 60px;
+  height: 60px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 16px;
+  box-shadow: 0 0 15px var(--accent-glow);
+  margin-left: 15px;
+}
+
+form {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+input[type='text'] {
+  flex: 1;
+  padding: 15px;
+  border-radius: 50px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  font-size: 14px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+input[type='text']:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 10px var(--accent-glow);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+input[type='text']::placeholder {
+  color: #bbb;
+  opacity: 0.8;
+}
+
+/* Custom Dropdown */
+.custom-dropdown {
+  position: relative;
+  width: 140px;
+  font-size: 14px;
+}
+
+.selected-option {
+  padding: 15px;
+  border-radius: 50px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.3s ease;
+}
+
+.selected-option:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--accent);
+}
+
+.selected-option::after {
+  content: '▼';
+  font-size: 10px;
+  margin-left: 10px;
+  transition: transform 0.3s ease;
+}
+
+.custom-dropdown.open .selected-option::after {
+  transform: rotate(180deg);
+}
+
+.custom-dropdown .options {
+  position: absolute;
+  top: 110%;
+  left: 0;
+  width: 100%;
+  background: rgba(23, 28, 72, 0.95);
+  border: 1px solid var(--glass-border);
+  border-radius: 15px;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all 0.3s ease;
+  z-index: 100;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(10px);
+}
+
+.custom-dropdown.open .options {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.custom-dropdown .options li {
+  padding: 12px 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-muted);
+  transition: all 0.2s ease;
+  margin: 0; /* Override generic li margin if any */
+  animation: none; /* Override generic li animation */
+}
+
+.custom-dropdown .options li:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  transform: none; /* Override generic li hover transform */
+}
+
+.priority-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 8px;
+  display: inline-block;
+}
+
+.priority-low {
+  background: #24feee;
+  box-shadow: 0 0 5px #24feee;
+}
+.priority-medium {
+  background: #ffb84d;
+  box-shadow: 0 0 5px #ffb84d;
+}
+.priority-high {
+  background: #ff5b5b;
+  box-shadow: 0 0 5px #ff5b5b;
+}
+
+.filters {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  justify-content: center;
+}
+
+.filter-btn {
+  background: transparent;
+  border: 1px solid var(--glass-border);
+  color: var(--text-muted);
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 14px;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.export-btn {
+  margin-left: 10px;
+  padding: 8px 12px;
+}
+
+.export-btn i {
+  font-size: 16px;
+}
+
+.priority-indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 10px;
+  box-shadow: 0 0 5px currentColor;
+}
+
+.priority-high {
+  color: #ff5b5b;
+  background: #ff5b5b;
+}
+.priority-medium {
+  color: #ffb84d;
+  background: #ffb84d;
+}
+.priority-low {
+  color: #24feee;
+  background: #24feee;
+}
+
+button#newTask {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  font-size: 24px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+button#newTask:hover {
+  transform: scale(1.1) rotate(90deg);
+  background: #bca8ff;
+}
+
+ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+li {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 15px 20px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.3s ease;
+  border: 1px solid var(--glass-border);
+}
+
+li:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.taskItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.task {
+  display: flex;
+  align-items: flex-start; /* Align to top for multi-line text */
+  gap: 15px;
+  cursor: pointer;
+  flex: 1;
+}
+
+.task p {
+  font-size: 15px;
+  margin-top: 0;
+  word-break: break-word;
+  white-space: normal;
+  line-height: 1.5; /* Increased line height for better read */
+}
+
+.priority-indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 0; /* Gap is handled by parent */
+  box-shadow: 0 0 5px currentColor;
+  flex-shrink: 0; /* Prevent shrinking */
+  margin-top: 6px; /* Align with first line of text */
+}
+
+input[type='checkbox'] {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.3s ease;
+  flex-shrink: 0; /* Prevent shrinking */
+  margin-top: 1px; /* Align with first line of text */
+}
+
+input[type='checkbox']:checked {
+  background: var(--accent);
+}
+
+input[type='checkbox']:checked::after {
+  content: '✔';
+  position: absolute;
+  color: #fff;
+  font-size: 12px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.icons {
+  display: flex;
+  gap: 10px;
+}
+
+.icons span {
+  font-size: 20px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  display: inline-block;
+}
+
+.icons span:hover {
+  transform: scale(1.2);
+}
+
+.draggable {
+  cursor: grab;
+}
+
+.draggable.dragging {
+  cursor: grabbing;
+  opacity: 0.5;
+  border: 2px dashed var(--accent);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+  .todo-container {
+    width: 95%;
+    padding: 20px;
+    margin-top: 20px;
+  }
+
+  form {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  input[type='text'],
+  .custom-dropdown,
+  button#newTask {
+    width: 100%;
+    height: 50px;
+  }
+
+  .custom-dropdown .selected-option {
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  button#newTask {
+    border-radius: 15px; /* Rectangle on mobile for easier tap */
+  }
+
+  .filters {
+    flex-wrap: wrap;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .stats-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 15px;
+  }
+
+  .stats-num {
+    margin-left: 0;
+  }
+
+  .details h1 {
+    font-size: 20px;
+  }
+
+  .details p {
+    font-size: 12px;
+  }
+
+  /* Fix for task list responsiveness */
+  li {
+    padding: 15px;
+    /* Remove flex-direction here as li has only one child */
+  }
+
+  .taskItem {
+    flex-direction: column; /* Stack text and icons vertically */
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .task {
+    width: 100%; /* Ensure text allows full width */
+  }
+
+  .icons {
+    width: 100%;
+    justify-content: flex-end; /* Align icons to right */
+    gap: 15px; /* Increase gap for easier touch */
+  }
+}
